@@ -49,7 +49,7 @@ body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-ser
   <div class="intro-lines" id="introLines"></div>
   <div class="intro-name" id="introName">Nimra Irshad</div>
   <div class="intro-role" id="introRole">AI & Data Science Engineer</div>
-  <div class="intro-tagline" id="introTagline">Python Developer · Vibe Coder · Problem Solver</div>
+  <div class="intro-tagline" id="introTagline">Python · Generative AI · Data Analytics · Problem Solver</div>
   <div class="intro-dots" id="introDots"><span></span><span></span><span></span></div>
   <button class="intro-btn" id="introBtn" onclick="enterPortfolio()">Enter Portfolio →</button>
 </div>
@@ -108,6 +108,8 @@ h1.hero-name{font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,80px);font-w
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,245,255,0.4);}
 .btn-secondary{padding:14px 32px;background:transparent;border:1px solid var(--border);border-radius:10px;color:var(--text);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(10px);}
 .btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px);}
+.btn-cv{padding:14px 32px;background:transparent;border:1px solid rgba(168,85,247,0.5);border-radius:10px;color:var(--purple);font-weight:600;font-size:15px;cursor:pointer !important;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(10px);}
+.btn-cv:hover{border-color:var(--purple);background:rgba(168,85,247,0.1);transform:translateY(-2px);box-shadow:0 0 24px rgba(168,85,247,0.3);}
 .social-icons{display:flex;gap:12px;}
 .social-icons a{width:44px;height:44px;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all 0.3s;backdrop-filter:blur(10px);}
 .social-icons a:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 20px rgba(0,245,255,0.2);transform:translateY(-3px);}
@@ -132,10 +134,11 @@ h1.hero-name{font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,80px);font-w
     <div class="hero-tag"><span class="dot"></span> Available for Internships &amp; Freelance</div>
     <h1 class="hero-name">Nimra<br>Irshad</h1>
     <p class="hero-role" id="typedRole"></p>
-    <p class="hero-desc">LCWU student passionate about building AI-powered solutions that create real social impact. From legal AI platforms to 3D games — I build things that matter.</p>
+    <p class="hero-desc">BS Data Analytics student at LCWU (CGPA 3.56) with hands-on experience in Python, Generative AI, Machine Learning, and full-stack AI application development. Built QanoonAI — an AI legal assistant for Pakistan — interned at FlyRank, competed in 4 hackathons, and volunteered with Al-Khidmat Foundation. Passionate about building AI-powered solutions that create real social impact.</p>
     <div class="hero-btns">
       <a href="mailto:nimra1692005@gmail.com" class="btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
       <a href="https://github.com/Nimra1692005" target="_blank" class="btn-secondary"><i class="fab fa-github"></i> View GitHub</a>
+      <a href="Nimra_Irshad_CV.docx" download="Nimra_Irshad_CV.docx" class="btn-cv"><i class="fas fa-download"></i> Download CV</a>
     </div>
     <div class="social-icons">
       <a href="https://linkedin.com/in/nimra-irshad" target="_blank"><i class="fab fa-linkedin-in"></i></a>
@@ -615,12 +618,15 @@ footer{padding:36px 60px;border-top:1px solid var(--border);display:flex;justify
 #chatToggle:hover{transform:scale(1.15) !important;box-shadow:0 8px 40px rgba(0,245,255,0.7),0 0 0 8px rgba(0,245,255,0.15);}
 @keyframes chatBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
 @keyframes chatPulse{0%,100%{box-shadow:0 4px 32px rgba(0,245,255,0.5),0 0 0 0 rgba(0,245,255,0.4);}50%{box-shadow:0 4px 32px rgba(0,245,255,0.5),0 0 0 12px rgba(0,245,255,0);}}
-#chatBox{position:fixed;bottom:108px;right:28px;width:360px;height:520px;background:var(--bg2);border:1px solid var(--border);border-radius:24px;z-index:10000;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);backdrop-filter:blur(20px);cursor:default !important;}
-#chatBox.open{display:flex;}
-.chat-header{padding:18px 20px;background:linear-gradient(135deg,rgba(0,245,255,0.1),rgba(168,85,247,0.1));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
-.chat-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-.chat-header-info h4{font-size:14px;font-weight:700;}
-.chat-header-info p{font-size:11px;color:var(--cyan);}
+#chatBox{position:fixed;bottom:108px;right:28px;width:360px;height:520px;background:var(--bg2);border:1px solid var(--border);border-radius:24px;z-index:10000;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);backdrop-filter:blur(20px);cursor:default !important;transform:translateY(20px) scale(0.95);opacity:0;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),opacity 0.3s ease;}
+#chatBox.open{display:flex;animation:chatSlideUp 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards;}
+@keyframes chatSlideUp{from{transform:translateY(24px) scale(0.93);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}
+.chat-header{padding:18px 20px;background:linear-gradient(135deg,rgba(0,245,255,0.12),rgba(168,85,247,0.12));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 0 16px rgba(0,245,255,0.35);animation:avatarPulse 3s ease-in-out infinite;}
+@keyframes avatarPulse{0%,100%{box-shadow:0 0 16px rgba(0,245,255,0.35);}50%{box-shadow:0 0 28px rgba(168,85,247,0.55);}}
+.chat-header-info h4{font-size:15px;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.chat-header-info p{font-size:11px;color:var(--cyan);display:flex;align-items:center;gap:5px;}
+.online-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 2s infinite;}
 .chat-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:4px;transition:color 0.2s;}
 .chat-close:hover{color:var(--text);}
 .chat-messages{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
@@ -646,12 +652,12 @@ footer{padding:36px 60px;border-top:1px solid var(--border);display:flex;justify
 .chat-sug:hover{background:rgba(0,245,255,0.1);border-color:var(--cyan);}
 </style>
 
-<button id="chatToggle" onclick="toggleChat()" title="Chat with Nimra's AI">🤖</button>
-<div id="chatLabel" style="position:fixed;bottom:96px;right:22px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;z-index:10000;white-space:nowrap;pointer-events:none;">Ask AI ✨</div>
+<button id="chatToggle" onclick="toggleChat()" title="Chat with Nimra's Agent">🤖</button>
+<div id="chatLabel" style="position:fixed;bottom:96px;right:22px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;z-index:10000;white-space:nowrap;pointer-events:none;">Nimra's Agent ✨</div>
 <div id="chatBox">
   <div class="chat-header">
     <div class="chat-avatar">🤖</div>
-    <div class="chat-header-info"><h4>Nimra's AI Assistant</h4><p>● Online — Ask me anything!</p></div>
+    <div class="chat-header-info"><h4>Nimra's Agent</h4><p><span class="online-dot"></span> Online — Ask me anything!</p></div>
     <button class="chat-close" onclick="toggleChat()"><i class="fas fa-times"></i></button>
   </div>
   <div class="chat-messages" id="chatMessages"></div>
@@ -700,7 +706,7 @@ function enterPortfolio(){
 // ═══════════════════════════════════════
 // TYPED ROLE EFFECT
 // ═══════════════════════════════════════
-const roles=['AI & Data Science Engineer','Python Developer','Vibe Coder','Generative AI Enthusiast','Problem Solver'];
+const roles=['AI & Data Science Engineer','Generative AI Specialist','Python Developer','ML & Deep Learning Student','Data Analytics Expert','AI Solutions Builder'];
 let ri=0,ci=0,deleting=false;
 const typedEl=document.getElementById('typedRole');
 function typeRole(){
@@ -821,8 +827,8 @@ function handleSend(btn){
 // AI CHATBOX
 // ═══════════════════════════════════════
 const KB={
-  greeting:["Hi! I'm Nimra's AI assistant 👋 Ask me anything about her skills, projects, or how to hire her!"],
-  who:["Nimra Irshad is a Data Analytics & AI Engineering student at LCWU (Lahore College for Women University), with a CGPA of 3.56. She's a Python developer, Generative AI enthusiast, and vibe coder passionate about building AI-powered solutions for social impact — from legal AI platforms to 3D browser games! 🚀"],
+  greeting:["Hi! 👋 I'm Nimra's Agent. I can tell you about her skills, projects, experience, or how to hire her. What would you like to know?"],
+  who:["Nimra Irshad is a Data Analytics & AI Engineering student at LCWU (Lahore College for Women University), currently in her 2nd semester with a CGPA of 3.56. She specialises in Python, Generative AI, Machine Learning, and full-stack AI application development. She interned at FlyRank in digital marketing, volunteered with Al-Khidmat Foundation, competed in 4 hackathons, and built QanoonAI — a GPT-4 powered legal platform for Pakistan. She's passionate about AI solutions that create real social impact. 🚀"],
   skills:["Nimra's core skills include:\n• 🐍 Python (Intermediate)\n• 🧠 Generative AI & LLMs\n• 🤖 Machine Learning & Deep Learning\n• 📊 Data Analytics, EDA & Visualization\n• ⚛️ React / Next.js\n• 🌐 HTML / CSS / JavaScript\n• 🗄️ SQL & Data Handling\n• 📈 Power BI & Excel\n• 📣 Social Media & Content Marketing"],
   projects:["Nimra has built some amazing projects! 🚀\n\n⚖️ QanoonAI — AI legal assistant for Pakistan (GPT-4, React/Next.js)\n✈️ AI Travel Agent — LLM-powered itinerary planner\n🏥 PNOR Medical App — Healthcare data management\n🎮 Epic Shooter 3D — Three.js browser game\n\nWant details on any specific project?"],
   qanoon:["QanoonAI is Nimra's flagship project — an AI-powered legal assistant for Pakistani users providing free instant legal guidance in both Urdu and English.\n\nFeatures: AI Legal Chat (GPT-4), Document Explainer, Risk Detector, Contract Clause Analysis.\n\nBuilt with React/Next.js frontend, Node.js backend, Groq/OpenAI API integration.\n\n🔗 Live: qanoon-ai-two.vercel.app"],
@@ -862,7 +868,7 @@ function toggleChat(){
   if(label) label.style.display=chatOpen?'none':'block';
   document.getElementById('chatToggle').style.animation=chatOpen?'chatPulse 2s ease-in-out infinite':'chatBounce 3s ease-in-out infinite, chatPulse 2s ease-in-out infinite';
   if(chatOpen && document.getElementById('chatMessages').children.length===0){
-    setTimeout(()=>addBotMsg("Hi there! 👋 I'm Nimra's AI assistant. Ask me anything about her skills, projects, experience, or how to hire her!"),300);
+    setTimeout(()=>addBotMsg("Hi! 👋 I'm Nimra's Agent. I can answer anything about her background, skills, projects, experience, or availability. Try asking me something!"),300);
   }
 }
 
