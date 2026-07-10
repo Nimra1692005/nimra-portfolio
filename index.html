@@ -16,6 +16,7 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;cursor:none;}
+#chatToggle, #chatBox, #chatBox *{cursor:auto !important;}
 </style>
 </head>
 <body>
@@ -152,11 +153,7 @@ h1.hero-name{font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,80px);font-w
   <div class="hero-photo-wrap" data-aos="fade-left">
     <div class="hero-photo-glow"></div>
     <div class="hero-photo-inner"></div>
-    <img src="photo.jpg" alt="Nimra Irshad" class="hero-photo" onerror="this.style.display='none';document.getElementById('heroPhotoFallback').style.display='flex';">
-    <div id="heroPhotoFallback" style="display:none;position:absolute;inset:2px;border-radius:30px;background:linear-gradient(135deg,var(--bg2),var(--bg3));align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:2;">
-      <div style="font-size:80px;">👩‍💻</div>
-      <span style="color:var(--cyan);font-weight:600;">Nimra Irshad</span>
-    </div>
+    <img src="photo.jpg" alt="Nimra Irshad" class="hero-photo">
     <div class="hero-float-badge"><div class="num">3.56</div><div class="lbl">CGPA</div></div>
   </div>
 </section>
@@ -614,10 +611,11 @@ footer{padding:36px 60px;border-top:1px solid var(--border);display:flex;justify
 
 <!-- ═══════════════ AI CHATBOX ═══════════════ -->
 <style>
-#chatToggle{position:fixed;bottom:28px;right:28px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;cursor:pointer;z-index:6000;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 24px rgba(0,245,255,0.4);transition:all 0.3s;animation:chatBounce 3s ease-in-out infinite;}
-#chatToggle:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(0,245,255,0.6);}
-@keyframes chatBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-#chatBox{position:fixed;bottom:104px;right:28px;width:360px;height:520px;background:var(--bg2);border:1px solid var(--border);border-radius:24px;z-index:6000;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.6);backdrop-filter:blur(20px);}
+#chatToggle{position:fixed;bottom:28px;right:28px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));border:3px solid rgba(255,255,255,0.2);cursor:pointer !important;z-index:10000;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 32px rgba(0,245,255,0.5),0 0 0 0 rgba(0,245,255,0.4);transition:transform 0.3s,box-shadow 0.3s;animation:chatBounce 3s ease-in-out infinite, chatPulse 2s ease-in-out infinite;}
+#chatToggle:hover{transform:scale(1.15) !important;box-shadow:0 8px 40px rgba(0,245,255,0.7),0 0 0 8px rgba(0,245,255,0.15);}
+@keyframes chatBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes chatPulse{0%,100%{box-shadow:0 4px 32px rgba(0,245,255,0.5),0 0 0 0 rgba(0,245,255,0.4);}50%{box-shadow:0 4px 32px rgba(0,245,255,0.5),0 0 0 12px rgba(0,245,255,0);}}
+#chatBox{position:fixed;bottom:108px;right:28px;width:360px;height:520px;background:var(--bg2);border:1px solid var(--border);border-radius:24px;z-index:10000;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);backdrop-filter:blur(20px);cursor:default !important;}
 #chatBox.open{display:flex;}
 .chat-header{padding:18px 20px;background:linear-gradient(135deg,rgba(0,245,255,0.1),rgba(168,85,247,0.1));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
 .chat-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
@@ -641,14 +639,15 @@ footer{padding:36px 60px;border-top:1px solid var(--border);display:flex;justify
 .chat-input-row{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;}
 .chat-input{flex:1;padding:11px 14px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s;}
 .chat-input:focus{border-color:var(--cyan);}
-.chat-send{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#000;font-size:15px;transition:all 0.2s;flex-shrink:0;}
+.chat-send{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;cursor:pointer !important;display:flex;align-items:center;justify-content:center;color:#000;font-size:15px;transition:all 0.2s;flex-shrink:0;}
 .chat-send:hover{transform:scale(1.05);}
 .chat-suggestions{padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:7px;}
-.chat-sug{padding:5px 12px;background:var(--glass);border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--cyan);cursor:pointer;transition:all 0.2s;}
+.chat-sug{padding:5px 12px;background:var(--glass);border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--cyan);cursor:pointer !important;transition:all 0.2s;}
 .chat-sug:hover{background:rgba(0,245,255,0.1);border-color:var(--cyan);}
 </style>
 
 <button id="chatToggle" onclick="toggleChat()" title="Chat with Nimra's AI">🤖</button>
+<div id="chatLabel" style="position:fixed;bottom:96px;right:22px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;z-index:10000;white-space:nowrap;pointer-events:none;">Ask AI ✨</div>
 <div id="chatBox">
   <div class="chat-header">
     <div class="chat-avatar">🤖</div>
@@ -858,8 +857,10 @@ let chatOpen=false;
 function toggleChat(){
   chatOpen=!chatOpen;
   const box=document.getElementById('chatBox');
+  const label=document.getElementById('chatLabel');
   box.classList.toggle('open',chatOpen);
-  document.getElementById('chatToggle').style.animation=chatOpen?'none':'chatBounce 3s ease-in-out infinite';
+  if(label) label.style.display=chatOpen?'none':'block';
+  document.getElementById('chatToggle').style.animation=chatOpen?'chatPulse 2s ease-in-out infinite':'chatBounce 3s ease-in-out infinite, chatPulse 2s ease-in-out infinite';
   if(chatOpen && document.getElementById('chatMessages').children.length===0){
     setTimeout(()=>addBotMsg("Hi there! 👋 I'm Nimra's AI assistant. Ask me anything about her skills, projects, experience, or how to hire her!"),300);
   }
